@@ -1,33 +1,31 @@
 const express = require("express");
-const router = express.Router();
+const connectDatabase = require("./config/db");
+const app = express();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-const komikController = require("../controllers/komikController");
-const userController = require("../controllers/userController");
-const penulisController = require("../controllers/penulisController");
-const genreController = require("../controllers/genreController");
-const authMiddleware = require("../middleware/authMiddleware");
-const uploadImage = require("../middleware/uploadImage");
+let databaseReady = false;
+let databasePromise = null;
 
-router.post("/register", userController.register);
-router.post("/login", userController.login);
+app.use(async (req, res, next) => {
+  try {
+    if (!databaseReady) {
+      if (!databasePromise) {
+        databasePromise = connectDatabase();
+      }
+      await databasePromise;
+      databaseReady = true;
+    }
+    next();
+  } catch (error) {
+    console.error("Database initialization failed:", error.message);
+    databasePromise = null;
+    return res.status(500).json({
+      message: "Database initialization failed."
+    });
+  }
+});
 
-router.get("/komik", komikController.getAllKomik);
-router.get("/komik/:id", komikController.getKomikById);
+app.use("/api", require("./routes/api"));
 
-router.post("/komik", authMiddleware, uploadImage, komikController.createKomik);
-router.put("/komik/:id", authMiddleware, uploadImage, komikController.updateKomik);
-router.delete("/komik/:id", authMiddleware, komikController.deleteKomik);
-
-router.get("/penulis", penulisController.getAllPenulis);
-router.get("/penulis/:id", penulisController.getPenulisById);
-router.post("/penulis", authMiddleware, penulisController.createPenulis);
-router.put("/penulis/:id", authMiddleware, penulisController.updatePenulis);
-router.delete("/penulis/:id", authMiddleware, penulisController.deletePenulis);
-
-router.get("/genre", genreController.getAllGenre);
-router.get("/genre/:id", genreController.getGenreById);
-router.post("/genre", authMiddleware, genreController.createGenre);
-router.put("/genre/:id", authMiddleware, genreController.updateGenre);
-router.delete("/genre/:id", authMiddleware, genreController.deleteGenre);
-
-module.exports = router;
+module.exports = app;
