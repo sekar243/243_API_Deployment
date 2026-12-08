@@ -1,20 +1,21 @@
-module.exports = (sequelize, DataTypes) => {
+module.exports=(sequelize, DataTypes) => {
     const Komik = sequelize.define("Komik", {
         id:{
-            type: DataTypes.INTEGER,
-            autoIncrement: true,
+            type : DataTypes.INTEGER,
+            autoIncrement:true,
             primaryKey: true
         },
-        tittle:{
+        title:{ 
             type: DataTypes.STRING,
-            allowNull: false,
+            // allowNull:false,
         },
-        description:{
+        description:{ 
             type: DataTypes.STRING,
+            // allowNull:false,
         },
         author:{
-            type: DataTypes.STRING,
-            allowNull: false,
+            type:DataTypes.STRING,
+            allowNull:false,
         },
     });
     return Komik;
