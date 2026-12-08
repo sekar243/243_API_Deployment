@@ -1,3 +1,31 @@
+- SEKAR KINASIH
+- REGISTER
+<img width="1920" height="1080" alt="Screenshot 2026-12-08 112128" src="https://github.com/user-attachments/assets/92bfd8c4-8b6f-436a-99f4-4a5de57e2a48" />
+
+- LOGIN
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c7293141-c73d-4025-b4fd-de75bab46927" />
+
+
+- POST KOMIK
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9987fbfa-7d7f-4d84-9529-1caddbec66a5" />
+
+- GET KOMIK
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/39ac8765-558a-4cb3-821c-9911b232f13c" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2d28dc87-112d-41cb-a52f-e7a44d9246c7" />
+
+
+- UPDATE KOMIK
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6c1793ab-ee6f-4727-8fc9-e791203c137f" />
+
+- DELETE KOMIK
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b9a94bfb-c4ed-406e-afa2-2d586dc81f64" />
+
+
+
+
+
+
+
 <img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/973dc69a-5711-4cba-b4f4-2aeb2bf13220" />
 
 
