@@ -13,11 +13,9 @@ app.use(async (req, res, next) => {
       if (!databasePromise) {
         databasePromise = connectDatabase();
       }
-
       await databasePromise;
       databaseReady = true;
     }
-
     next();
   } catch (error) {
     console.error("Database initialization failed:", error.message);

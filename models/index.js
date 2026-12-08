@@ -12,8 +12,8 @@ const pg = require('pg');
 
 let sequelize;
 if (config.use_env_variable) {
-  const connectionString = process.env[config.use_env_variable];
-  const url = new URL(connectionString);
+  const connectionUrl = process.env[config.use_env_variable];
+  const url = new URL(connectionUrl);
   url.searchParams.delete('sslmode');
 //   const modifiedConnectionString = url.toString();
   sequelize = new Sequelize(url.toString(), {
