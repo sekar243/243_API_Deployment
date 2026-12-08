@@ -9,13 +9,15 @@ const env = process.env.NODE_ENV || 'development';
 const config = require(__dirname + '/../config/config.js')[env];
 const db = {};
 const pg = require('pg');
+
 let sequelize;
 if (config.use_env_variable) {
   const connectionString = process.env[config.use_env_variable];
   const url = new URL(connectionString);
   url.searchParams.delete('sslmode');
-  const modifiedConnectionString = url.toString();
-  sequelize = new Sequelize(modifiedConnectionString, {
+//   const modifiedConnectionString = url.toString();
+  sequelize = new Sequelize(url.toString(), {
+    ...config,
     dialect: 'postgres',
     dialectModule: pg,
     dialectOptions: {

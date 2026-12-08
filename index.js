@@ -1,8 +1,6 @@
 const express = require("express");
 const connectDatabase = require("./config/db");
-
 const app = express();
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -23,9 +21,7 @@ app.use(async (req, res, next) => {
     next();
   } catch (error) {
     console.error("Database initialization failed:", error.message);
-
     databasePromise = null;
-
     return res.status(500).json({
       message: "Database initialization failed."
     });
