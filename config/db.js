@@ -1,14 +1,17 @@
+const db = require('../models');
 
-const db = require("../models");
-
-const connectDatabase = async () => {
+async function connectDatabase() {
     try {
         await db.sequelize.authenticate();
-        console.log("Database PostgreSQL berhasil terhubung!");
-    } catch (error) {
-        console.error("Koneksi database gagal:", error);
-        throw error;
+        console.log('Database connected successfully');
+
+        await db.sequelize.sync({ alter: true });
+        console.log('Database synchronized');
+
+    } catch (err) {
+        console.error(' Database connection failed:', err.message);
+        process.exit(1);
     }
-};
+}
 
 module.exports = connectDatabase;
