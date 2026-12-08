@@ -1,31 +1,18 @@
 const express = require("express");
-const connectDatabase = require("./config/db");
-const app = express();
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+const router = express.Router();
 
-let databaseReady = false;
-let databasePromise = null;
+const komikController = require("../controllers/komikController");
+const userController = require("../controllers/userController");
+const authMiddleware = require("../middleware/authMiddleware");
 
-app.use(async (req, res, next) => {
-  try {
-    if (!databaseReady) {
-      if (!databasePromise) {
-        databasePromise = connectDatabase();
-      }
-      await databasePromise;
-      databaseReady = true;
-    }
-    next();
-  } catch (error) {
-    console.error("Database initialization failed:", error.message);
-    databasePromise = null;
-    return res.status(500).json({
-      message: "Database initialization failed."
-    });
-  }
-});
+router.post("/register", userController.register);
+router.post("/login", userController.login);
 
-app.use("/api", require("./routes/api"));
+router.get("/komik", komikController.getAllKomik);
+router.get("/komik/:id", komikController.getKomikById);
 
-module.exports = app;
+router.post("/komik", authMiddleware, komikController.createKomik);
+router.put("/komik/:id", authMiddleware, komikController.updateKomik);
+router.delete("/komik/:id", authMiddleware, komikController.deleteKomik);
+
+module.exports = router;
